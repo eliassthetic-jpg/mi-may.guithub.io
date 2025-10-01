@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para May 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b2e 50%, #1a1a1a 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Pantalla inicial */
+        .initial-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b2e 50%, #1a1a1a 100%);
+        }
+
+        .initial-screen h2 {
+            font-size: 2.5em;
+            color: #ff69b4;
+            margin-bottom: 40px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .start-button {
+            padding: 20px 50px;
+            font-size: 1.5em;
+            background: linear-gradient(45deg, #ff69b4, #ffd700);
+            border: none;
+            border-radius: 50px;
+            color: #1a1a1a;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+            }
+            50% {
+                box-shadow: 0 10px 50px rgba(255, 215, 0, 0.8);
+            }
+        }
+
+        .start-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.8);
+        }
+
+        /* Pantalla de carga */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b2e 50%, #1a1a1a 100%);
+        }
+
+        .loading-text {
+            font-size: 2em;
+            color: #ff69b4;
+            margin-bottom: 30px;
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .loading-bar-container {
+            width: 400px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #ffd700;
+        }
+
+        .loading-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff69b4, #ffd700);
+            transition: width 0.1s ease;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .loading-percentage {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #ffd700;
+        }
+
+        /* Mariposas */
+        .butterfly {
+            position: fixed;
+            font-size: 30px;
+            pointer-events: none;
+            z-index: 10;
+            animation: butterflyFly 15s linear infinite;
+        }
+
+        @keyframes butterflyFly {
+            0% {
+                transform: translate(0, 100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(100vw, -100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Estrellas brillantes */
+        .star {
+            position: fixed;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 9;
+            animation: starTwinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(0.8) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2) rotate(180deg);
+            }
+        }
+
+        /* Brillos mágicos */
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: gold;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 8;
+            animation: sparkleFloat 3s ease-in-out infinite;
+            box-shadow: 0 0 10px gold;
+        }
+
+        @keyframes sparkleFloat {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-100px) scale(1);
+            }
+            100% {
+                transform: translateY(-200px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Corazones flotantes */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 25px;
+            animation: float 8s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ff69b4, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: titleGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+            }
+        }
+
+        .header h2 {
+            font-size: 2em;
+            color: #ff69b4;
+            font-weight: normal;
+            margin-top: 10px;
+        }
+
+        .photo-container {
+            text-align: center;
+            margin: 40px 0;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .photo-frame {
+            display: inline-block;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff69b4, #ffd700);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.4);
+            animation: photoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes photoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .photo-frame img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #1a1a1a;
+        }
+
+        .photo-placeholder {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+            color: #ff69b4;
+            border: 3px solid #1a1a1a;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Carta con efecto de escritura */
+        .message-box {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .message-box h3 {
+            color: #ffd700;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .typing-text {
+            line-height: 1.8;
+            font-size: 1.2em;
+            color: #ffb6d9;
+        }
+
+        .typing-text p {
+            margin-bottom: 15px;
+            opacity: 0;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-size: 1.3em;
+            color: #ffd700;
+            font-style: italic;
+            opacity: 0;
+        }
+
+        /* Sección de deseos */
+        .wishes-section {
+            margin: 50px 0;
+            text-align: center;
+            min-height: 400px;
+        }
+
+        .wishes-section h3 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #ff69b4, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+        }
+
+        .wish-button {
+            padding: 20px 40px;
+            font-size: 1.3em;
+            background: linear-gradient(45deg, #ff69b4, #ffd700);
+            border: none;
+            border-radius: 50px;
+            color: #1a1a1a;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
+            margin: 20px 0;
+        }
+
+        .wish-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.8);
+        }
+
+        .wish-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Burbujas de deseos - UNA SOLA A LA VEZ */
+        .wishes-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+            position: relative;
+        }
+
+        .wish-bubble {
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.4), rgba(255, 215, 0, 0.4));
+            padding: 30px 40px;
+            border-radius: 30px;
+            border: 3px solid #ffd700;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+            max-width: 700px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            animation: bubbleEntrance 0.6s ease forwards;
+        }
+
+        @keyframes bubbleEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-20deg);
+            }
+            60% {
+                transform: scale(1.15) rotate(5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .wish-bubble.exit {
+            animation: bubbleExit 0.5s ease forwards;
+        }
+
+        @keyframes bubbleExit {
+            0% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0) rotate(20deg);
+            }
+        }
+
+        .wish-bubble::before {
+            content: "✨";
+            position: absolute;
+            left: -20px;
+            top: -20px;
+            font-size: 2.5em;
+            animation: rotate 3s linear infinite;
+        }
+
+        .wish-bubble::after {
+            content: "💫";
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 2.5em;
+            animation: rotate 3s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .wish-bubble p {
+            font-size: 1.3em;
+            color: #fff;
+            text-align: center;
+            line-height: 1.8;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .wish-number {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #1a1a1a;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.6);
+            border: 3px solid #ff69b4;
+            animation: numberPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes numberPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Fuegos artificiales */
+        .firework {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* Confeti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 9997;
+        }
+
+        /* Control de música */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: linear-gradient(45deg, #ff69b4, #ffd700);
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+            transition: transform 0.3s ease;
+            display: none;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .music-control span {
+            font-size: 2em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5em; }
+            .header h2 { font-size: 1.5em; }
+            .message-box { padding: 25px; }
+            .photo-frame img,
+            .photo-placeholder { width: 250px; height: 250px; }
+            .loading-bar-container { width: 300px; }
+            .initial-screen h2 { font-size: 1.8em; }
+            .start-button { font-size: 1.2em; padding: 15px 35px; }
+            .wish-bubble { padding: 25px 30px; max-width: 90%; }
+            .wish-bubble p { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla inicial -->
+    <div class="initial-screen" id="initialScreen">
+        <h2>💕 May, tengo algo especial para ti 💕</h2>
+        <button class="start-button" onclick="startSurprise()">Haz clic aquí 💖</button>
+    </div>
+
+    <!-- Pantalla de carga -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-text">Cargando el amor que siento por ti...</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar" id="loadingBar"></div>
+        </div>
+        <div class="loading-percentage" id="loadingPercentage">0%</div>
+    </div>
+
+    <!-- Corazones flotantes -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Contenedor principal -->
+    <div class="container" id="mainContent">
+        <div class="header">
+            <h1>¡Felices 18 Años!</h1>
+            <h2>Mi querida May 💕</h2>
+        </div>
+
+        <div class="photo-container">
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="/image/image.png" alt="May">
+                    
+                    
+                </div>
+                <!-- <img src="may.jpg" alt="May"> -->
+            </div>
+        </div>
+
+        <div class="message-box">
+            <h3>💌 Para ti preciosa 💌</h3>
+            <div class="typing-text" id="typingText">
+                <p>Mi querida May 🥺,</p>
+                <p>Hoy, al otro lado de la distancia🌍, celebro
+                     tu vida 🎉 y el día en que llegaste a este
+                      mundo para llenarlo de alegría. ¡Felices 18
+                       años! 🥞✨</p>
+                <p>Aunque la distancia nos separe físicamente,
+                     mi corazón está cerca de ti en cada momento 🥰. Cada día pienso en ti 🥺 y en 
+                     la increíble persona que eres 💖. Tu sonrisa
+                      ilumina mis días ☀️ y tu amor me da fuerzas
+                       para seguir adelante 💪.</p>
+                <p>En este día tan especial 🤗, quiero desearte 
+                    toda la felicidad del mundo 🌈. Que tus
+                     sueños se hagan realidad ✨ y que cada paso 
+                     que des te lleve a alcanzar tus metas 😻. ¡Eres
+                      una mujer maravillosa ⭐ y mereces todo
+                       lo bueno que la vida tiene para ofrecerte! 🎁</p>
+                <p>Espero que este día esté lleno de sorpresas 
+                    🎁, alegría 😄 y mucho amor ❤️. ¡Feliz 
+                    cumpleaños, mi May! 🥳</p>
+            </div>
+            <div class="signature" id="signature">
+                Te mando un abrazo enorme,<br>
+                Elías, Pensando en ti siempre 💕
+            </div>
+        </div>
+
+        <div class="wishes-section">
+            <h3>✨ Mis Deseos Para Ti ✨</h3>
+            <button class="wish-button" id="wishButton" onclick="showNextWish()">
+                💝 Ver mi primer deseo 💝
+            </button>
+            <div class="wishes-container" id="wishesContainer"></div>
+        </div>
+
+        <!-- ===== BOTÓN Y SECCIÓN DE PERSONAS FAVORITAS ===== -->
+<!-- COLOCA ESTO DESPUÉS DEL BOTÓN DE DESEOS (después de la línea que dice "Ver mi primer deseo") -->
+
+<button class="wish-button" onclick="showFavoritePeople()" style="margin-top: 20px; background: linear-gradient(45deg, #ff6b9d, #a18cd1);">
+    💕 Mis personas favoritas 💕
+</button>
+
+<div class="favorite-people-container" id="favoritePeopleContainer" style="display: none; margin-top: 40px;">
+    <h3 style="font-size: 2.5em; background: linear-gradient(45deg, #ff69b4, #a18cd1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 30px;">
+        Las personas que más amo 💖
+    </h3>
+    <div class="people-photos" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+        <!-- Foto de Mayli -->
+        <div class="person-frame">
+            <div class="photo-placeholder" style="width: 250px; height: 250px; border-radius: 15px; overflow: hidden; border: 3px solid #1a1a1a;">
+                <img src="/image/mayli.jpg" alt="Mayli" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <h4 style="color: #ff69b4; margin-top: 15px; font-size: 1.5em;">Mayli 💕</h4>
+            <p style="color: #ffb6d9; font-size: 1.1em;">Mi amor eterno</p>
+        </div>
+        
+        <!-- Foto de Calef -->
+        <div class="person-frame">
+            <div class="photo-placeholder" style="width: 250px; height: 250px; border-radius: 15px; overflow: hidden; border: 3px solid #1a1a1a;">
+                <img src="/image/calef.jpg" alt="Calef" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <h4 style="color: #ffd700; margin-top: 15px; font-size: 1.5em;">Calef 🌟</h4>
+            <p style="color: #ffb6d9; font-size: 1.1em;">Mi hijo hermoso</p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ESTILOS CSS ===== -->
+<!-- COLOCA ESTO DENTRO DE LA ETIQUETA <style> EXISTENTE, AL FINAL ANTES DEL </style> -->
+
+<style>
+/* Estilos para personas favoritas */
+.favorite-people-container {
+    text-align: center;
+    margin: 40px 0;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 25px;
+    border: 2px solid rgba(255, 105, 180, 0.3);
+    backdrop-filter: blur(10px);
+    animation: fadeInUp 1s ease;
+}
+
+.people-photos {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.person-frame {
+    background: linear-gradient(45deg, rgba(255, 105, 180, 0.2), rgba(255, 215, 0, 0.2));
+    padding: 20px;
+    border-radius: 20px;
+    border: 3px solid #ffd700;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+    animation: personFloat 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.person-frame:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+}
+
+.person-frame:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.person-frame:nth-child(2) {
+    animation-delay: 1.5s;
+}
+
+@keyframes personFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<!-- ===== JAVASCRIPT ===== -->
+<!-- COLOCA ESTO DENTRO DEL <script> EXISTENTE, AL FINAL ANTES DEL </script> -->
+
+<script>
+// Función para mostrar personas favoritas
+function showFavoritePeople() {
+    const container = document.getElementById('favoritePeopleContainer');
+    const button = event.target;
+    
+    // Mostrar contenedor con animación
+    container.style.display = 'block';
+    
+    // Confetti especial para personas favoritas
+    for (let i = 0; i < 20; i++) {
+        setTimeout(() => createFirework(), i * 100);
+    }
+    
+    // Mariposas especiales
+    for (let i = 0; i < 5; i++) {
+        setTimeout(() => createButterfly(), i * 200);
+    }
+    
+    // Cambiar texto del botón
+    button.innerHTML = '💕 Mis dos amores 💕';
+    button.style.background = 'linear-gradient(45deg, #ff69b4, #ffd700)';
+    
+    // Hacer scroll suave hacia las fotos
+    setTimeout(() => {
+        container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 300);
+}
+</script>
+    </div>
+
+    <!-- Control de música -->
+    <div class="music-control" onclick="toggleMusic()" id="musicBtn">
+        <span id="musicIcon">🎶</span>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="/music/Río Roma - Mi Persona Favorita (Letra  Lyrics).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const wishes = [
+            "Que cada día de tu vida esté lleno de sonrisas y momentos que te hagan feliz.",
+            "Que tus sueños se hagan realidad y que nunca falte motivación para seguir luchando por ellos.",
+            "Que la vida siempre te regale razones para brillar con esa luz hermosa que tienes.",
+            "Que el amor que compartimos crezca más fuerte con cada día que pase.",
+            "Que siempre tengas salud y fuerzas para alcanzar todo lo que te propongas.",
+            "Que encuentres paz y calma en los momentos difíciles, y que siempre tengas mi apoyo.",
+            "Que nunca te falten abrazos, besos y palabras bonitas que te recuerden lo especial que eres.",
+            "Que la vida te sorprenda con cosas maravillosas que te hagan sentir plena.",
+            "Que siempre sientas cuánto te amo y lo importante que eres para mí.",
+            "Que celebremos juntos muchos cumpleaños más, llenos de amor, alegría y complicidad."
+        ];
+
+        let currentWish = 0;
+        let isPlaying = false;
+        const music = document.getElementById('bgMusic');
+        let currentBubble = null;
+
+        // Iniciar sorpresa
+        function startSurprise() {
+            document.getElementById('initialScreen').style.display = 'none';
+            document.getElementById('loadingScreen').style.display = 'flex';
+            startLoading();
+        }
+
+        // Barra de carga
+        function startLoading() {
+            let progress = 0;
+            const loadingBar = document.getElementById('loadingBar');
+            const loadingPercentage = document.getElementById('loadingPercentage');
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                
+                loadingBar.style.width = progress + '%';
+                loadingPercentage.textContent = Math.floor(progress) + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('loadingScreen').style.display = 'none';
+                        document.getElementById('mainContent').style.display = 'block';
+                        document.getElementById('musicBtn').style.display = 'block';
+                        startCelebration();
+                    }, 500);
+                }
+            }, 100);
+        }
+
+        // Iniciar celebración
+        function startCelebration() {
+            // Iniciar música
+            music.play().then(() => {
+                isPlaying = true;
+                document.getElementById('musicIcon').textContent = '🎶';
+            }).catch(e => console.log('Click en música para reproducir'));
+
+            // Fuegos artificiales
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => createFirework(), i * 200);
+            }
+
+            // Corazones constantes
+            setInterval(createHeart, 300);
+
+            // Confeti
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => createConfetti(), i * 100);
+            }
+
+            // Mariposas
+            setInterval(createButterfly, 3000);
+
+            // Estrellas
+            setInterval(createStar, 1000);
+
+            // Brillos
+            setInterval(createSparkle, 500);
+
+            // Escribir carta
+            setTimeout(() => typeMessage(), 2000);
+        }
+
+        // Mariposas
+        function createButterfly() {
+            const butterfly = document.createElement('div');
+            butterfly.className = 'butterfly';
+            butterfly.innerHTML = '🦋';
+            butterfly.style.left = '-50px';
+            butterfly.style.top = Math.random() * 80 + 10 + '%';
+            butterfly.style.animationDuration = (Math.random() * 5 + 10) + 's';
+            document.body.appendChild(butterfly);
+            
+            setTimeout(() => butterfly.remove(), 15000);
+        }
+
+        // Estrellas
+        function createStar() {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.innerHTML = '⭐';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(star);
+            
+            setTimeout(() => star.remove(), 4000);
+        }
+
+        // Brillos mágicos
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 3000);
+        }
+
+        // Fuegos artificiales
+        function createFirework() {
+            const colors = ['#ff69b4', '#ffd700', '#ff1493', '#ffb6c1', '#fff'];
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight * 0.5;
+
+            for (let i = 0; i < 30; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = 2 + Math.random() * 3;
+                
+                document.body.appendChild(firework);
+                
+                let posX = x, posY = y;
+                let velX = Math.cos(angle) * velocity;
+                let velY = Math.sin(angle) * velocity;
+                
+                const animate = () => {
+                    posX += velX;
+                    posY += velY;
+                    velY += 0.1;
+                    
+                    firework.style.left = posX + 'px';
+                    firework.style.top = posY + 'px';
+                    firework.style.opacity = parseFloat(firework.style.opacity || 1) - 0.02;
+                    
+                    if (parseFloat(firework.style.opacity) > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        firework.remove();
+                    }
+                };
+                
+                requestAnimationFrame(animate);
+            }
+        }
+
+        // Corazones flotantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = Math.random() > 0.5 ? '💖' : '✨';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        // Confeti
+        function createConfetti() {
+            const colors = ['#ff69b4', '#ffd700', '#ff1493', '#ffb6c1'];
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-10px';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+            
+            document.body.appendChild(confetti);
+            
+            let posY = -10;
+            let rotation = 0;
+            
+            const fall = () => {
+                posY += 2;
+                rotation += 5;
+                confetti.style.top = posY + 'px';
+                confetti.style.transform = 'rotate(' + rotation + 'deg)';
+                
+                if (posY < window.innerHeight) {
+                    requestAnimationFrame(fall);
+                } else {
+                    confetti.remove();
+                }
+            };
+            
+            requestAnimationFrame(fall);
+        }
+
+        // Escribir mensaje
+        function typeMessage() {
+            const paragraphs = document.querySelectorAll('#typingText p');
+            let delay = 0;
+
+            paragraphs.forEach((p, index) => {
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transition = 'opacity 1s ease';
+                }, delay);
+                delay += 2000;
+            });
+
+            setTimeout(() => {
+                document.getElementById('signature').style.opacity = '1';
+                document.getElementById('signature').style.transition = 'opacity 1s ease';
+            }, delay);
+        }
+
+        // Mostrar deseos UNO A LA VEZ
+        function showNextWish() {
+            const container = document.getElementById('wishesContainer');
+            const button = document.getElementById('wishButton');
+
+            // Si hay una burbuja actual, hacerla desaparecer primero
+            if (currentBubble) {
+                currentBubble.classList.add('exit');
+                setTimeout(() => {
+                    currentBubble.remove();
+                    createNewWish();
+                }, 500);
+            } else {
+                createNewWish();
+            }
+
+            function createNewWish() {
+                if (currentWish < wishes.length) {
+                    // Crear nueva burbuja
+                    const wishBubble = document.createElement('div');
+                    wishBubble.className = 'wish-bubble';
+                    wishBubble.innerHTML = `
+                        <div class="wish-number">${currentWish + 1}</div>
+                        <p>${wishes[currentWish]}</p>
+                    `;
+                    
+                    container.appendChild(wishBubble);
+                    currentBubble = wishBubble;
+                    
+                    // Fuegos artificiales
+                    for (let i = 0; i < 8; i++) {
+                        setTimeout(() => createFirework(), i * 100);
+                    }
+
+                    // Mariposas extra
+                    createButterfly();
+                    
+                    currentWish++;
+                    
+                    if (currentWish < wishes.length) {
+                        button.textContent = `💝 Ver deseo ${currentWish + 1} 💝`;
+                    } else {
+                        button.textContent = '🎉 ¡Todos los deseos revelados! 🎉';
+                        button.disabled = true;
+                        
+                        // Celebración final EXPLOSIVA
+                        setTimeout(() => {
+                            for (let i = 0; i < 80; i++) {
+                                setTimeout(() => createFirework(), i * 80);
+                            }
+                            for (let i = 0; i < 10; i++) {
+                                setTimeout(() => createButterfly(), i * 200);
+                            }
+                        }, 500);
+                    }
+                }
+            }
+        }
+
+        // Control de música
+        function toggleMusic() {
+            const musicIcon = document.getElementById('musicIcon');
+            if (isPlaying) {
+                music.pause();
+                musicIcon.textContent = '🎵';
+                isPlaying = false;
+            } else {
+                music.play();
+                musicIcon.textContent = '🎶';
+                isPlaying = true;
+            }
+        }
+    </script>
+</body>
+</html>
